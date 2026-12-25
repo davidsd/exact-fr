@@ -1,0 +1,17 @@
+format|exact-fr-certificate|1
+problem|a8ed27046ad93418a82dc035cbb0e5af11cf8cdb9bbec885aaea6dba1b6dc26d|two-rows.qsdp
+scope|none
+start|whole
+step|1|expose
+d|x|1
+kernel|0|2|1|0
+0
+1
+step|2|expose
+d|y|1
+kernel|0|1|0|0
+support|0|2|0
+setaside|0|2|0
+facehash|none
+kernelhash|none
+end|DualInfeasible

@@ -1,0 +1,13 @@
+format|exact-fr-problem|1
+name|toy: minimise 2q subject to [[p, q], [q, 0]] >= 0; the value 0 is attained and no certificate exists
+sense|minimise
+nfree|2
+free|0|p
+free|1|q
+c|1|2
+block|0|G|2
+label|0|0|r0
+label|0|1|r1
+F|0|0|0|0|1
+F|0|0|0|0|1/2
+F|0|0|1|1|1

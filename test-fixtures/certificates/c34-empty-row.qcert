@@ -1,0 +1,17 @@
+format|exact-fr-certificate|1
+problem|48803e6f16e97cc132acdf734e8cf8306a7206bda0541b206bc1de53a814c34d|empty-row.qsdp
+scope|none
+start|whole
+step|1|quotient|all
+common|0|2|1|1
+0
+2
+support|0|2|1
+1
+0
+setaside|0|2|1
+0
+2
+facehash|none
+kernelhash|none
+end|Unresolved|written by hand to fail one check

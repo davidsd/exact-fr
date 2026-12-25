@@ -1,0 +1,9 @@
+format|exact-fr-problem|1
+name|F_x = [[1, 0], [0, 0]], so the second row is a common null vector
+sense|feasibility
+nfree|1
+free|0|x
+block|0|P|2
+label|0|0|r0
+label|0|1|r1
+F|0|0|0|0|1

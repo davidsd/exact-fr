@@ -1,0 +1,74 @@
+name:                exact-fr-check
+version:             0.1.0
+license:             BSD-3-Clause
+license-file:        LICENSE
+language:            GHC2024
+synopsis:            Checks the certificates of exact facial reduction
+description:         |
+  Checks the certificates (.qcert) that exact-fr writes about semidefinite programs with rational
+  data (.qsdp). It shares no code with exact-fr, has its own readers of the two formats, and
+  computes with GHC's rational numbers only.
+
+extra-source-files:
+- CHANGELOG.md
+- README.md
+
+dependencies:
+- base >= 4.14 && < 5
+
+ghc-options:
+- -Wall
+- -Wcompat
+- -Wincomplete-record-updates
+- -Wincomplete-uni-patterns
+- -Wredundant-constraints
+- -Wunused-packages
+- -Widentities
+- -Wmissing-home-modules
+- -Wpartial-fields
+- -Werror=missing-fields
+
+internal-libraries:
+  # What the program is made of. Only the program and the tests can import it.
+  internal:
+    source-dirs:     src
+    ghc-options:
+    - -O2
+    dependencies:
+    - SHA
+    - bytestring
+    - containers
+    - file-io
+    - filepath
+    - text
+    - transformers
+
+executables:
+  exact-fr-check:
+    main:            Main.hs
+    source-dirs:     app
+    ghc-options:
+    - -O2
+    - -rtsopts
+    dependencies:
+    - exact-fr-check:internal
+    - filepath
+    - text
+
+tests:
+  exact-fr-check-test:
+    main:            Main.hs
+    source-dirs:     test
+    ghc-options:
+    - -O2
+    - -rtsopts
+    dependencies:
+    - QuickCheck
+    - bytestring
+    - directory
+    - exact-fr-check:internal
+    - filepath
+    - tasty
+    - tasty-hunit
+    - tasty-quickcheck
+    - text

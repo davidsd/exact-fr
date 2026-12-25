@@ -1,0 +1,12 @@
+format|exact-fr-certificate|1
+problem|1a0ad196c5ebf056c7327c11d719017506aa4f5cf65138f5566d051bff923136|positive-cost.qsdp
+scope|none
+start|whole
+step|1|expose
+d|x|1
+kernel|0|1|0|0
+support|0|1|0
+setaside|0|1|0
+facehash|none
+kernelhash|none
+end|Unresolved|written by hand to fail one check

@@ -1,0 +1,8 @@
+format|exact-fr-problem|1
+name|x >= 0
+sense|feasibility
+nfree|1
+free|0|x
+block|0|P|1
+label|0|0|r0
+F|0|0|0|0|1

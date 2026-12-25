@@ -1,0 +1,39 @@
+format|exact-fr-certificate|1
+problem|54e096eca7f81cb9b0c642c5542f77d6ecca82850d41348337cef4b78228ca7e|problem
+scope|none
+start|whole
+step|1|expose
+d|x0|2731/8192
+kernel|0|3|2|0
+-1 0
+1 0
+0 1
+kernel|1|same
+kernel|2|1|0|0
+step|2|expose
+d|x1|1/2
+kernel|0|2|1|0
+-1
+1
+kernel|1|same
+support|0|3|1
+1
+-1
+1
+support|1|2|2
+1 0
+0 1
+support|2|1|0
+setaside|0|3|0
+setaside|1|2|0
+setaside|2|1|0
+facehash|9f4c5f6e31ed33de03dbfd5084b4e3fce1d5058f75ecca80a7b64e2180db882f
+kernelhash|cceb9d3a6a3f3bf177541153441ac0066a3dede1b6ec9cc06dc243ae8cbb98ff
+witness|1
+Y|0|1
+1/2
+Y|1|2
+1/2 0
+0 1
+Y|2|0
+end|Minimal

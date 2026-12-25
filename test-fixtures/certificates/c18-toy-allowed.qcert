@@ -1,0 +1,24 @@
+format|exact-fr-certificate|1
+problem|bf00a00fb422a380990063f78e768370eae39d07b40026dd8d70adf8547206ce|toy-allowed.qsdp
+provenance|made|by hand, 2026-12-06
+scope|none
+start|support
+W0|0|2|2
+1 2
+1 2
+W0|1|1|1
+1
+support|0|2|2
+1 2
+1 2
+support|1|1|1
+1
+setaside|0|2|0
+setaside|1|1|0
+facehash|none
+kernelhash|none
+point|support|0
+x|x|3/4
+point|full|0
+x|x|3/4
+end|NotReduced

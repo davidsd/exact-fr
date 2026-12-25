@@ -1,0 +1,16 @@
+format|exact-fr-certificate|1
+problem|be5b50ae27d7b6f7c8bca368c380f7ac03025e3f4164c2146b2c09a696e5b63d|ones.qsdp
+scope|none
+start|whole
+step|1|expose
+d|x|1
+kernel|0|2|1|0
+-2
+2
+support|0|2|1
+-2
+2
+setaside|0|2|0
+facehash|none
+kernelhash|none
+end|Unresolved|written by hand to fail one check

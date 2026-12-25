@@ -1,0 +1,15 @@
+format|exact-fr-problem|1
+name|toy: [[1, x],[x, 1]] and [x - 1/2]: allowed for 1/2 < x < 1
+sense|feasibility
+nfree|1
+free|0|x
+block|0|G|2
+label|0|0|r0
+label|0|1|r1
+block|1|H|1
+label|1|0|s0
+F|0|0|0|-1|1
+F|0|0|1|0|1
+F|0|1|1|-1|1
+F|1|0|0|-1|-1/2
+F|1|0|0|0|1

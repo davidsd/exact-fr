@@ -1,0 +1,180 @@
+name:                exact-fr
+version:             0.1.0
+license:             BSD-3-Clause
+license-file:        LICENSE
+language:            GHC2024
+synopsis:            Exact facial reduction of semidefinite programs with rational data
+description:         |
+  Facial reduction finds the null vectors that the equations of a semidefinite program's dual force
+  on every solution, and removes them. This package does it for programs with rational data, and
+  proves every step and the end in exact arithmetic, with a certificate. The package exact-fr-check
+  checks the certificates and shares no code with this one.
+
+extra-source-files:
+- CHANGELOG.md
+- README.md
+- example.qsdp
+- cbits/*.h
+
+dependencies:
+- base >= 4.7 && < 5
+
+ghc-options:
+- -Wall
+- -Wcompat
+- -Wincomplete-record-updates
+- -Wincomplete-uni-patterns
+- -Wredundant-constraints
+- -Wunused-packages
+- -Widentities
+- -Wmissing-home-modules
+- -Wpartial-fields
+- -Werror=missing-fields
+
+library:
+  source-dirs:       src
+  ghc-options:
+  - -O2
+  dependencies:
+  - bytestring
+  - containers
+  - directory
+  - exact-fr:internal
+  - filepath
+  - text
+  - time
+  - vector
+
+internal-libraries:
+  # What the library and the program are made of. Only the modules of this package can import it.
+  internal:
+    source-dirs:     internal
+    ghc-options:
+    - -O2
+    dependencies:
+    - async
+    - bytestring
+    - containers
+    - crypton
+    - directory
+    - file-io
+    - filepath
+    - ghc-bignum
+    - os-string
+    - text
+    - time
+    - transformers
+    - vector
+    - zlib
+    cxx-sources:
+    - cbits/efr_float.cpp
+    - cbits/efr_kernel.cpp
+    - cbits/efr_spawn.cpp
+    cxx-options:
+    - -std=c++17
+    - -O2
+    - -Wall
+    include-dirs:    cbits
+    extra-libraries:
+    - flint
+    - gmp
+    - stdc++
+
+flags:
+  development:
+    description:     Build exact-fr-record, a program for the development of this package.
+    default:         false
+    manual:          true
+
+executables:
+  exact-fr:
+    main:            Main.hs
+    source-dirs:     app
+    ghc-options:
+    - -O2
+    - -threaded
+    - -rtsopts
+    - '"-with-rtsopts=-N4 -T -A64m"'
+    dependencies:
+    - bytestring
+    - directory
+    - exact-fr:internal
+    - file-io
+    - filepath
+    - optparse-applicative
+    - time
+    - unix
+    - vector
+
+  # Records the solvers' answers for the tests.
+  exact-fr-record:
+    main:            Record.hs
+    source-dirs:     [test, app]
+    other-modules:   [Launch, Toy]
+    ghc-options:     [-O2, -threaded, -rtsopts]
+    when:
+    - condition:     '!flag(development)'
+      buildable:     false
+    dependencies:
+    - bytestring
+    - containers
+    - directory
+    - exact-fr
+    - exact-fr:internal
+    - file-io
+    - filepath
+    - text
+    - vector
+
+tests:
+  exact-fr-test:
+    main:            Main.hs
+    source-dirs:     [test, app]
+    other-modules:
+    - CheckpointTests
+    - Commands
+    - Commands.Certify
+    - Commands.Common
+    - Commands.Reduce
+    - Commands.Replay
+    - Commands.Status
+    - CommandsTests
+    - ExactCheckTests
+    - FormatTests
+    - Launch
+    - LaunchTests
+    - LibraryTests
+    - LinearAlgebraTests
+    - Matrix
+    - MemoryTests
+    - NewProblemTests
+    - Options
+    - OptionsTests
+    - ParallelTests
+    - PrecisionTests
+    - PureLinearAlgebra
+    - SdpbTests
+    - Signals
+    - SignalTests
+    - SpawnTests
+    - StopTests
+    - SymmetryTests
+    - TestTools
+    - Toy
+    ghc-options:     [-O2, -threaded, -rtsopts]
+    dependencies:
+    - bytestring
+    - containers
+    - directory
+    - exact-fr
+    - exact-fr:internal
+    - file-io
+    - filepath
+    - optparse-applicative
+    - tasty
+    - tasty-hunit
+    - tasty-quickcheck
+    - text
+    - time
+    - unix
+    - vector

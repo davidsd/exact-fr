@@ -1,0 +1,12 @@
+format|exact-fr-problem|1
+name|minimize -x with x >= 0 and y >= 0
+sense|minimise
+nfree|2
+free|0|x
+free|1|y
+c|0|-1
+block|0|P|2
+label|0|0|r0
+label|0|1|r1
+F|0|0|0|0|1
+F|0|1|1|1|1

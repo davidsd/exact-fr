@@ -1,0 +1,4 @@
+# Build with ./build.sh, which tells Stack where FLINT and GMP are.
+resolver: nightly-2026-05-05
+packages:
+- .

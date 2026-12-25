@@ -1,0 +1,243 @@
+cabal-version: 3.0
+
+-- This file has been generated from package.yaml by hpack version 0.39.6.
+--
+-- see: https://github.com/sol/hpack
+
+name:           exact-fr
+version:        0.1.0
+synopsis:       Exact facial reduction of semidefinite programs with rational data
+description:    Facial reduction finds the null vectors that the equations of a semidefinite program's dual force
+                on every solution, and removes them. This package does it for programs with rational data, and
+                proves every step and the end in exact arithmetic, with a certificate. The package exact-fr-check
+                checks the certificates and shares no code with this one.
+license:        BSD-3-Clause
+license-file:   LICENSE
+build-type:     Simple
+extra-source-files:
+    CHANGELOG.md
+    README.md
+    example.qsdp
+    cbits/efr_guard.h
+    cbits/efr_kernel.h
+
+flag development
+  description: Build exact-fr-record, a program for the development of this package.
+  manual: True
+  default: False
+
+library
+  exposed-modules:
+      ExactFR
+  other-modules:
+      Paths_exact_fr
+  autogen-modules:
+      Paths_exact_fr
+  hs-source-dirs:
+      src
+  ghc-options: -Wall -Wcompat -Wincomplete-record-updates -Wincomplete-uni-patterns -Wredundant-constraints -Wunused-packages -Widentities -Wmissing-home-modules -Wpartial-fields -Werror=missing-fields -O2
+  build-depends:
+      base >=4.7 && <5
+    , bytestring
+    , containers
+    , directory
+    , exact-fr:internal
+    , filepath
+    , text
+    , time
+    , vector
+  default-language: GHC2024
+
+library internal
+  exposed-modules:
+      ExactFR.CandidateDirections
+      ExactFR.Canonical
+      ExactFR.Certify
+      ExactFR.Checkpoint
+      ExactFR.CompleteDirection
+      ExactFR.DirectionMatrix
+      ExactFR.ExposingProgram
+      ExactFR.Failure
+      ExactFR.FailureMarker
+      ExactFR.FeasibilityProgram
+      ExactFR.Float
+      ExactFR.Format.Certificate
+      ExactFR.Format.Line
+      ExactFR.Format.Objective
+      ExactFR.Format.Problem
+      ExactFR.Format.Rational
+      ExactFR.LinearAlgebra
+      ExactFR.LinearAlgebra.Encode
+      ExactFR.LinearProgram
+      ExactFR.MemoryLimit
+      ExactFR.ObjectiveProgram
+      ExactFR.OtherProblems
+      ExactFR.Outcome
+      ExactFR.Parallel
+      ExactFR.Path
+      ExactFR.Prediction
+      ExactFR.Problem
+      ExactFR.Propagate
+      ExactFR.Reduce
+      ExactFR.Replay
+      ExactFR.ReplayCertificate
+      ExactFR.Restrict
+      ExactFR.Rounding
+      ExactFR.Sdpa
+      ExactFR.Sdpb
+      ExactFR.SdpbLog
+      ExactFR.Solver
+      ExactFR.Sparse
+      ExactFR.Spawn
+      ExactFR.Symmetry
+      ExactFR.Time
+      ExactFR.Types
+      ExactFR.Verify
+      ExactFR.Witness
+  other-modules:
+      Paths_exact_fr
+  autogen-modules:
+      Paths_exact_fr
+  hs-source-dirs:
+      internal
+  ghc-options: -Wall -Wcompat -Wincomplete-record-updates -Wincomplete-uni-patterns -Wredundant-constraints -Wunused-packages -Widentities -Wmissing-home-modules -Wpartial-fields -Werror=missing-fields -O2
+  cxx-options: -std=c++17 -O2 -Wall
+  include-dirs:
+      cbits
+  cxx-sources:
+      cbits/efr_float.cpp
+      cbits/efr_kernel.cpp
+      cbits/efr_spawn.cpp
+  extra-libraries:
+      flint
+      gmp
+      stdc++
+  build-depends:
+      async
+    , base >=4.7 && <5
+    , bytestring
+    , containers
+    , crypton
+    , directory
+    , file-io
+    , filepath
+    , ghc-bignum
+    , os-string
+    , text
+    , time
+    , transformers
+    , vector
+    , zlib
+  default-language: GHC2024
+
+executable exact-fr
+  main-is: Main.hs
+  other-modules:
+      Commands
+      Commands.Certify
+      Commands.Common
+      Commands.Reduce
+      Commands.Replay
+      Commands.Status
+      Launch
+      Options
+      Signals
+      Paths_exact_fr
+  autogen-modules:
+      Paths_exact_fr
+  hs-source-dirs:
+      app
+  ghc-options: -Wall -Wcompat -Wincomplete-record-updates -Wincomplete-uni-patterns -Wredundant-constraints -Wunused-packages -Widentities -Wmissing-home-modules -Wpartial-fields -Werror=missing-fields -O2 -threaded -rtsopts "-with-rtsopts=-N4 -T -A64m"
+  build-depends:
+      base >=4.7 && <5
+    , bytestring
+    , directory
+    , exact-fr:internal
+    , file-io
+    , filepath
+    , optparse-applicative
+    , time
+    , unix
+    , vector
+  default-language: GHC2024
+
+executable exact-fr-record
+  main-is: Record.hs
+  other-modules:
+      Launch
+      Toy
+  hs-source-dirs:
+      test
+      app
+  ghc-options: -Wall -Wcompat -Wincomplete-record-updates -Wincomplete-uni-patterns -Wredundant-constraints -Wunused-packages -Widentities -Wmissing-home-modules -Wpartial-fields -Werror=missing-fields -O2 -threaded -rtsopts
+  build-depends:
+      base >=4.7 && <5
+    , bytestring
+    , containers
+    , directory
+    , exact-fr
+    , exact-fr:internal
+    , file-io
+    , filepath
+    , text
+    , vector
+  default-language: GHC2024
+  if !flag(development)
+    buildable: False
+
+test-suite exact-fr-test
+  type: exitcode-stdio-1.0
+  main-is: Main.hs
+  other-modules:
+      CheckpointTests
+      Commands
+      Commands.Certify
+      Commands.Common
+      Commands.Reduce
+      Commands.Replay
+      Commands.Status
+      CommandsTests
+      ExactCheckTests
+      FormatTests
+      Launch
+      LaunchTests
+      LibraryTests
+      LinearAlgebraTests
+      Matrix
+      MemoryTests
+      NewProblemTests
+      Options
+      OptionsTests
+      ParallelTests
+      PrecisionTests
+      PureLinearAlgebra
+      SdpbTests
+      Signals
+      SignalTests
+      SpawnTests
+      StopTests
+      SymmetryTests
+      TestTools
+      Toy
+  hs-source-dirs:
+      test
+      app
+  ghc-options: -Wall -Wcompat -Wincomplete-record-updates -Wincomplete-uni-patterns -Wredundant-constraints -Wunused-packages -Widentities -Wmissing-home-modules -Wpartial-fields -Werror=missing-fields -O2 -threaded -rtsopts
+  build-depends:
+      base >=4.7 && <5
+    , bytestring
+    , containers
+    , directory
+    , exact-fr
+    , exact-fr:internal
+    , file-io
+    , filepath
+    , optparse-applicative
+    , tasty
+    , tasty-hunit
+    , tasty-quickcheck
+    , text
+    , time
+    , unix
+    , vector
+  default-language: GHC2024

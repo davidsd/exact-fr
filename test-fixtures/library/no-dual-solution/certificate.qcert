@@ -1,0 +1,12 @@
+format|exact-fr-certificate|1
+problem|aed0860ccf624557a989f116d02cfad089da6e9b7740aaf7fc3b6714248e9daa|problem
+scope|none
+start|whole
+step|1|expose
+d|x0|1/2
+kernel|0|1|0|0
+support|0|1|0
+setaside|0|1|0
+facehash|ab3abf9bb69190e70d8669d1d8213a3e74a1d28284da1ea6f86f4e1e3a0991f6
+kernelhash|none
+end|DualInfeasible

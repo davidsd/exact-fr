@@ -1,0 +1,86 @@
+cabal-version: 3.0
+
+-- This file has been generated from package.yaml by hpack version 0.39.6.
+--
+-- see: https://github.com/sol/hpack
+
+name:           exact-fr-check
+version:        0.1.0
+synopsis:       Checks the certificates of exact facial reduction
+description:    Checks the certificates (.qcert) that exact-fr writes about semidefinite programs with rational
+                data (.qsdp). It shares no code with exact-fr, has its own readers of the two formats, and
+                computes with GHC's rational numbers only.
+license:        BSD-3-Clause
+license-file:   LICENSE
+build-type:     Simple
+extra-source-files:
+    CHANGELOG.md
+    README.md
+
+library internal
+  exposed-modules:
+      ExactFRCheck.Certificate
+      ExactFRCheck.Check
+      ExactFRCheck.Interval
+      ExactFRCheck.Matrix
+      ExactFRCheck.Number
+      ExactFRCheck.Problem
+      ExactFRCheck.SelfTest
+  other-modules:
+      Paths_exact_fr_check
+  autogen-modules:
+      Paths_exact_fr_check
+  hs-source-dirs:
+      src
+  ghc-options: -Wall -Wcompat -Wincomplete-record-updates -Wincomplete-uni-patterns -Wredundant-constraints -Wunused-packages -Widentities -Wmissing-home-modules -Wpartial-fields -Werror=missing-fields -O2
+  build-depends:
+      SHA
+    , base >=4.14 && <5
+    , bytestring
+    , containers
+    , file-io
+    , filepath
+    , text
+    , transformers
+  default-language: GHC2024
+
+executable exact-fr-check
+  main-is: Main.hs
+  other-modules:
+      Paths_exact_fr_check
+  autogen-modules:
+      Paths_exact_fr_check
+  hs-source-dirs:
+      app
+  ghc-options: -Wall -Wcompat -Wincomplete-record-updates -Wincomplete-uni-patterns -Wredundant-constraints -Wunused-packages -Widentities -Wmissing-home-modules -Wpartial-fields -Werror=missing-fields -O2 -rtsopts
+  build-depends:
+      base >=4.14 && <5
+    , exact-fr-check:internal
+    , filepath
+    , text
+  default-language: GHC2024
+
+test-suite exact-fr-check-test
+  type: exitcode-stdio-1.0
+  main-is: Main.hs
+  other-modules:
+      FixtureTests
+      IntervalTests
+      Paths_exact_fr_check
+  autogen-modules:
+      Paths_exact_fr_check
+  hs-source-dirs:
+      test
+  ghc-options: -Wall -Wcompat -Wincomplete-record-updates -Wincomplete-uni-patterns -Wredundant-constraints -Wunused-packages -Widentities -Wmissing-home-modules -Wpartial-fields -Werror=missing-fields -O2 -rtsopts
+  build-depends:
+      QuickCheck
+    , base >=4.14 && <5
+    , bytestring
+    , directory
+    , exact-fr-check:internal
+    , filepath
+    , tasty
+    , tasty-hunit
+    , tasty-quickcheck
+    , text
+  default-language: GHC2024

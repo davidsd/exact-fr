@@ -1,0 +1,8 @@
+format|exact-fr-problem|1
+sense|minimize
+nfree|1
+free|0|x0
+c|0|-1
+block|0|P|1
+label|0|0|P0
+F|0|0|0|0|1

@@ -1,0 +1,22 @@
+format|exact-fr-certificate|1
+problem|ff03d18decebce0f6894e5c988afdc375be1742beef208dd797881f8c8944486|toy-nocert.qsdp
+provenance|made|by hand, 2026-12-05
+scope|none
+start|whole
+step|1|expose
+d|p|1
+kernel|0|2|1|0
+0
+1
+step|2|quotient|all
+common|0|1|1|0
+1
+step|3|expose
+d|q|1
+support|0|2|0
+setaside|0|2|1
+0
+1
+facehash|e8979a00b131349e81defbd5d552b6643980f41481c78073a4a880dccbda45df
+kernelhash|e8979a00b131349e81defbd5d552b6643980f41481c78073a4a880dccbda45df
+end|DualInfeasible

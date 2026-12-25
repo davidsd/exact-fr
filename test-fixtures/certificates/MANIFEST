@@ -1,0 +1,60 @@
+f1|toy-excluded.qsdp|toy-excluded.qcert|0||exposing step, quotient step, witness, bound "excluded" 1
+f2|toy-minimise.qsdp|toy-minimise.qcert|0||minimisation: witness with y0 = 1, bound 0
+f3|toy-nocert.qsdp|toy-nocert.qcert|0||DualInfeasible: the third step has c.d = -2
+f4|toy-offdiag.qsdp|toy-offdiag.qcert|0||off-diagonal entries stand for both (i,j) and (j,i): excluded with value 1/2
+f5|toy-noallowed.qsdp|toy-noallowed.qcert|0||no x exists: the infeasible section (N), and a witness
+f6|toy-excluded.qsdp|toy-excluded-noquotient.qcert|0||toy-excluded without its quotient step: same face hash, kernelhash|none
+f7|toy-allowed.qsdp|toy-allowed.qcert|0||start|support; allowed points on the support (D) and on the full blocks (E)
+f8|toy-point.qsdp|toy-point.qcert|0||a parameter: scope point|2, a quotient step at the point, witness, D
+c1|toy-excluded.qsdp|c1-toy-excluded.qcert|1|A facehash kernelhash|a zero kernel vector
+c2|toy-minimise.qsdp|c2-toy-minimise.qcert|1|B|witness with y0 = -1
+c3|toy-excluded.qsdp|c3-toy-excluded.qcert|1|C|an entry of the bound's Y changed
+c4|toy-excluded.qsdp|c4-toy-excluded.qcert|1|problem|wrong problem hash
+c5|toy-nocert.qsdp|c5-toy-nocert.qcert|1|A I|a direction with c.d > 0
+c6|toy-nocert.qsdp|c6-toy-nocert.qcert|1|A B|objective removed, then end|Minimal with witness y0 = 0
+c7|toy-nocert.qsdp|c7-toy-nocert.qcert|1|I|end|DualInfeasible without a step with c.d < 0
+c8|c8-toy-excluded.qsdp|c8-toy-excluded.qcert|1|A|quotient of a vector killed by every F_k but not by F0
+c9|toy-minimise.qsdp|c9-toy-minimise.qcert|1|B|witness PSD but not PD
+c10|toy-excluded.qsdp|c10-toy-excluded.qcert|1|A|kernel|same on a block where D(d) != 0
+c11|toy-excluded.qsdp|c11-toy-excluded.qcert|1|A|support line with the right span in another basis
+c12|toy-minimise.qsdp|c12-toy-minimise.qcert|1|C|bound value misstated
+c13|toy-allowed.qsdp|c13-toy-allowed.qcert|1|C|SOUNDNESS: a false exclusion of an allowed problem, with an unsymmetric Y whose symmetric part is indefinite (a one-triangle elimination calls it definite)
+c14|toy-excluded.qsdp|c14-toy-excluded-noquotient.qcert|1|kernelhash|kernelhash stated while a common kernel is left in W
+c15|toy-excluded.qsdp|c15-toy-excluded-noquotient.qcert|1|C|bound with Y PSD but singular
+c16|toy-noallowed.qsdp|c16-toy-noallowed.qcert|1|N|certificate that no x exists, with <F_x, Y> != 0
+c17|toy-nocert.qsdp|c17-toy-nocert.qcert|1|A|end|Unresolved after a step that removes the objective block
+c18|toy-allowed.qsdp|c18-toy-allowed.qcert|1|A D|start|support whose W0 does not have full column rank (and W0^T G W0 is singular)
+c19|toy-excluded.qsdp|c19-toy-excluded.qcert|2||a non-canonical rational (1/1) in a version-1 file
+c20|toy-excluded.qsdp|c20-toy-excluded.qcert|1|B|witness|2 in a feasibility problem
+c21|toy-allowed.qsdp|c21-toy-allowed.qcert|1|E|an allowed point that is not allowed (x = 2)
+c22|c22-toy-excluded.qsdp|c22-toy-excluded.qcert|2||a duplicate F line in the problem (an error, never a sum)
+c23|toy-point.qsdp|c23-toy-point.qcert|1|A|a quotient step claimed for all t whose vector is a common kernel only at t = 2
+c24|toy-point.qsdp|c24-toy-point.qcert|1|A|the same quotient step at t = 3, where it is not a common kernel
+c25|c25-toy-excluded.qsdp|c25-toy-excluded.qcert|2||a row without a label line
+c26|toy-excluded.qsdp|c26-toy-excluded.qcert|1|B|witness that fails the equality for the variable u
+c27|c27-toy-nocert.qsdp|c27-toy-nocert.qcert|2||two F lines for one entry (would a reader sum them?)
+c28|toy-offdiag.qsdp|c28-toy-offdiag.qcert|1|C|bound value of a reader that fills only one side of an off-diagonal entry
+f9|supplied-start.qsdp|supplied-start.qcert|0||start|support and end|Minimal: minimal on the supplied rows only
+c29|ones.qsdp|c29-ones.qcert|1|A|a stated kernel K with Z K /= 0
+c30|ones.qsdp|c30-ones.qcert|1|A|a kernel that is not the identity outside the pivot rows
+c31|ones.qsdp|c31-ones.qcert|1|A|a direction whose matrix Z is negative semidefinite, with its right kernel
+c32|ones.qsdp|c32-ones.qcert|1|A|a step that removes nothing
+c33|empty-row.qsdp|c33-empty-row.qcert|1|A|the set-aside part is not the one of the quotient step
+c34|empty-row.qsdp|c34-empty-row.qcert|1|A|a common kernel that is not the identity on the deleted rows
+c35|two-rows.qsdp|c35-two-rows.qcert|1|A I|a step with c.d < 0 that is not the last one
+f10|../library/two-steps/problem.qsdp|../library/two-steps/certificate.qcert|0||two exposing steps and a witness, as exact-fr writes them
+f11|../library/no-dual-solution/problem.qsdp|../library/no-dual-solution/certificate.qcert|0||no solution of the dual, as exact-fr writes it
+f12|../library/common-kernel/problem.qsdp|../library/common-kernel/certificate.qcert|0||a quotient step and a witness, as exact-fr writes them
+c36|c36-constant.qsdp|c36-constant.qcert|2||a feasibility problem with c0 = 5: the bound 5 - <F_0, Y> = 4 > 0 excludes nothing
+c37|c37-large.qsdp|c37-large.qcert|2||a block of 2^64 + 1 rows, equal to 1 modulo 2^64
+c38|one-row.qsdp|c38-one-row.qcert|2||a support with 2^64 + 1 rows, equal to 1 modulo 2^64
+c39|c39-early-entry.qsdp|c39-early-entry.qcert|2||an entry of F_0 before the nfree line
+f13|equal-rows.qsdp|equal-rows-first.qcert|0||a quotient step that deletes the first of two equal rows
+f14|two-empty-rows.qsdp|one-of-two-empty-rows.qcert|0||a quotient step that takes one of two common vectors
+c40|equal-rows.qsdp|c40-equal-rows.qcert|1|A|the support after a quotient step has the right span in another basis
+c41|positive-cost.qsdp|c41-positive-cost.qcert|1|A|a step with c.d > 0 whose direction is positive semidefinite
+c42|c42-one.qsdp|c42-one.qcert|1|C|SOUNDNESS: "no x exists" from a bound of -1, although every x is allowed
+c43|toy-allowed.qsdp|c43-toy-allowed.qcert|1|D E|the values of right points misstated
+c44|one-row.qsdp|c44-one-row.qcert|2||a direction that names a variable twice
+c45|toy-point.qsdp|c45-toy-point.qcert|1|A|a quotient step at t = 3 in a certificate about t = 2
+readme|readme.qsdp|readme.qcert|0||the example of README, one exposing step

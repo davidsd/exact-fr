@@ -1,0 +1,24 @@
+format|exact-fr-certificate|1
+problem|c1b94058c4db046f9161d3613bd91d7a20264b8731e8299b7d2cffd8fe0dfcae|toy-minimise.qsdp
+provenance|made|by hand, 2026-12-05
+scope|none
+start|whole
+support|0|1|1
+1
+support|1|1|1
+1
+setaside|0|1|0
+setaside|1|1|0
+facehash|335609dd2706497c3408a9f071ef0a0904af21869c5f4d63dd29e85fb9aba33a
+kernelhash|76980cf75b086fd15e668605a39cea21c4b2f8a89b8eb9d090310acf8b07608f
+witness|1
+Y|0|1
+1
+Y|1|1
+0
+bound|0
+Y|0|1
+2
+Y|1|1
+1
+end|Minimal

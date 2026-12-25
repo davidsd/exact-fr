@@ -1,0 +1,8 @@
+format|exact-fr-problem|1
+name|F_0 = [1], and x has no entry: every x is allowed
+sense|feasibility
+nfree|1
+free|0|x
+block|0|P|1
+label|0|0|r0
+F|0|0|0|-1|1

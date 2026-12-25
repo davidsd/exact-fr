@@ -1,0 +1,20 @@
+format|exact-fr-certificate|1
+problem|66e03656db878ffd576a97802cb8c18c04a00c6abe120e7f64844b7f595b8500|supplied-start.qsdp
+scope|none
+start|support
+W0|0|3|2
+1 0
+0 1
+0 0
+support|0|3|2
+1 0
+0 1
+0 0
+setaside|0|3|0
+facehash|none
+kernelhash|none
+witness|1
+Y|0|2
+1 0
+0 1
+end|Minimal

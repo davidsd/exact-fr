@@ -1,0 +1,21 @@
+format|exact-fr-certificate|1
+problem|bf00a00fb422a380990063f78e768370eae39d07b40026dd8d70adf8547206ce|toy-allowed.qsdp
+provenance|made|by hand, 2026-12-06
+scope|none
+start|whole
+support|0|2|2
+1 0
+0 1
+support|1|1|1
+1
+setaside|0|2|0
+setaside|1|1|0
+facehash|none
+kernelhash|a71a2d3a184564b48b09318445e3f44859a6d6f8adda662f61774f7bad8b5fac
+bound|1/4
+Y|0|2
+1/8 -1
+0 1/8
+Y|1|1
+1
+end|NotReduced

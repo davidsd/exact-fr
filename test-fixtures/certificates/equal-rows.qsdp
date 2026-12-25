@@ -1,0 +1,13 @@
+format|exact-fr-problem|1
+name|F_x = [[1, 1, 0], [1, 1, 0], [0, 0, 0]] and F_0 = diag(0, 0, 1), so (1, -1, 0) is the common kernel
+sense|feasibility
+nfree|1
+free|0|x
+block|0|P|3
+label|0|0|r0
+label|0|1|r1
+label|0|2|r2
+F|0|0|0|0|1
+F|0|0|1|0|1
+F|0|1|1|0|1
+F|0|2|2|-1|1
