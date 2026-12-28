@@ -302,12 +302,20 @@ propagationTests = withTemporaryFolder "exact-fr-propagate" $ \folder -> do
   failing <- run "failing" (answer "Optimal" <> "; exit 3") (-1)
   let absent = command (toPath "exact-fr-no-such-solver")
       whole = wholeRestriction (oneBlock 2 [] [[MkEntry 0 0 1, MkEntry 1 1 1]])
+      -- [[0, d_0], [d_0, d_1]]
+      withZero = wholeRestriction (oneBlock 2 [] [[MkEntry 0 1 1], [MkEntry 1 1 1]])
+      bothVariables = onlyVariable { variables = [0, 1] }
+  zeroRow <- propagate (command (toPath "sh"))
+    { arguments = map toPath ["-c", answer "Time limit reached", "sh"] }
+    (folder </> toPath "zero-row") (directionMatrix withZero [] bothVariables)
   notThere <- try $
     propagate absent (folder </> toPath "not-there") (directionMatrix whole [] onlyVariable)
   pure $ conjoin
     [ counterexample "no HiGHS" $ (() <$ notThere) === Left (HighsFailed
         "could not be started: is exact-fr-no-such-solver installed and on the PATH?"
           (logged "not-there"))
+    , counterexample "a zero on the diagonal makes its row vanish"
+      (summary zeroRow === Right (1, True))
     , counterexample "x - x = 0 leaves no direction" (cancels === Right (Right (0, False)))
     , counterexample "x + x = 0 is false for x > 0" (adds === Right (Right (1, False)))
     , counterexample "no optimum, nothing concluded" (noOptimum === Right (Right (1, True)))

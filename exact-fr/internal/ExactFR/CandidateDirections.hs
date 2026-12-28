@@ -170,8 +170,9 @@ solutionsVanishingOn solved kept = solutionsOf solved
   [ equation
   | (b, rows, size) <- zip3 [0 ..] kept (Vector.toList solved.matrix.blockSizes)
   , row <- rows, column <- [0 .. size - 1]
-  , let equation = scaledForm solved.space solved.program (entryAt solved.matrix b row column)
+  , let equation = scaled (entryAt solved.matrix b row column)
   , not (IntMap.null equation) ]
+  where scaled = scaledForm solved.space solved.program
 
 -- | A gap between the diagonal entries of D(d).
 data Cut = MkCut
@@ -280,8 +281,9 @@ solutionsWithKernels solved kernels = solutionsOf solved
   , vector <- vectors, row <- [0 .. solved.matrix.blockSizes Vector.! b - 1]
   , let form = IntMap.unionsWith (+)
           [ IntMap.map (* v) (entryAt solved.matrix b row column) | (column, v) <- vector ]
-        equation = scaledForm solved.space solved.program form
+        equation = scaled form
   , not (IntMap.null equation) ]
+  where scaled = scaledForm solved.space solved.program
 
 -- | Guesses of all kernels, with a description, for two rules to choose the gap and two bounds on
 -- the denominators.

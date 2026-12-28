@@ -107,9 +107,13 @@ propagate highs folder matrix = go [] Set.empty MkPropagation
         onSpace = substitute before.space.basisRows
         vanishing' = foldr Set.insert vanishing
           [ key | (key, form) <- diagonal, Set.notMember key vanishing, IntMap.null (onSpace form) ]
+        -- There are many of these forms, and after the first round nearly all vanish by the
+        -- equations so far. So they are tested modulo the prime only. This can only lose equations,
+        -- with a probability of about 1/prime each, and then U stays larger than necessary.
         fromRows' = independentOf equations
           [ form | key <- Set.toList vanishing', form <- restOfRow key
-          , not (IntMap.null (onSpace form)) ]
+          , isNonzero form ]
+        isNonzero = isNonzeroAfterSubstitution matrix.prime before.space.basisRows
         live = [ (key, onSpace form) | (key, form) <- diagonal, Set.notMember key vanishing' ]
         beforeLP = before
           { dimensionBeforeLP = Just (fromMaybe before.space.dimension before.dimensionBeforeLP) }

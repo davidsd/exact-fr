@@ -5,7 +5,7 @@
 module LinearAlgebraTests (linearAlgebraTests) where
 
 import Data.IntMap.Strict qualified as IntMap
-import Data.List (subsequences)
+import Data.List (subsequences, transpose)
 import Data.Vector qualified as Vector
 import Data.Vector.Storable qualified as Storable
 import Data.Word (Word64)
@@ -14,7 +14,9 @@ import Test.Tasty.HUnit (testCase, (@?=))
 import Test.Tasty.QuickCheck
 
 import ExactFR.Canonical (canonicalBasis, sameSpan)
-import ExactFR.DirectionMatrix (IndependentVariables (..), independentVariables)
+import ExactFR.DirectionMatrix
+  (IndependentVariables (..), defaultPrime, independentVariables, isNonzeroAfterSubstitution
+  , substitute)
 import ExactFR.Format.Rational (FormatVersion (..), parseRational, showRational)
 import ExactFR.LinearAlgebra
 import ExactFR.Restrict (RestrictedBlock (..), RestrictedProblem (..))
@@ -40,6 +42,13 @@ linearAlgebraTests = localOption (QuickCheckTests 400) $ testGroup "exact linear
   , testProperty "pivot columns modulo a prime" pivotColumnsTest
   , testProperty "pivots modulo a prime, single entries first or not" pivotsTest
   , testProperty "independent variables" independentTest
+  , testProperty "a linear form in new variables" substituteTest
+  , testProperty "whether it vanishes, modulo a prime" isNonzeroTest
+  , testCase "whether x_0 - x_1 vanishes, and a denominator that is the prime" $ do
+      let isNonzero = isNonzeroAfterSubstitution defaultPrime
+            (nonzeroRows (MkRows 2 2 [[1, 0], [0, 1]]))
+      isNonzero (nonzero [1, -1]) @?= True
+      isNonzero (nonzero [1 / fromIntegral defaultPrime, 1]) @?= False
   , testCase "the canonical basis of a span" $ do
       let basis = sparseFromRows 3 2 [[1, 0], [2, 1], [0, 3]]
       sameSpan basis (sparseFromRows 3 2 [[1, 1], [3, 2], [3, 0]]) @?= Right True
@@ -49,6 +58,36 @@ linearAlgebraTests = localOption (QuickCheckTests 400) $ testGroup "exact linear
 
 succeeds :: Either LinearAlgebraError a -> (a -> Property) -> Property
 succeeds result check = either (\failure -> counterexample (show failure) False) check result
+
+-- | The form in y for x = B y is the row vector of the form times B.
+substituteTest :: Property
+substituteTest = forAll formAndBasis $ \(form, b) ->
+  substitute (nonzeroRows b) (nonzero form)
+    === nonzero [ sum (zipWith (*) form column) | column <- transpose b.rows ]
+
+isNonzeroTest :: Property
+isNonzeroTest = forAll formAndBasis $ \(form, b) ->
+  let vanishes = all (\column -> sum (zipWith (*) form column) == 0) (transpose b.rows)
+  in cover 5 vanishes "vanishes" $
+       isNonzeroAfterSubstitution defaultPrime (nonzeroRows b) (nonzero form) === not vanishes
+
+-- | A form in x and the matrix B of x = B y. In at least half of the cases the form vanishes on B's
+-- columns.
+formAndBasis :: Gen ([Rational], Rows)
+formAndBasis = do
+  m <- anyMatrix
+  form <- vectorOf m.numRows anyRational
+  let column j = [ row !! j | row <- m.rows ]
+      valueOnColumns = [ sum (zipWith (*) form (column j)) | j <- [0 .. m.numColumns - 1] ]
+  elements
+    [ (form, m)
+    , (form ++ [-1], MkRows (m.numRows + 1) m.numColumns (m.rows ++ [valueOnColumns])) ]
+
+nonzero :: [Rational] -> IntMap.IntMap Rational
+nonzero row = IntMap.fromList [ (i, x) | (i, x) <- zip [0 ..] row, x /= 0 ]
+
+nonzeroRows :: Rows -> Vector.Vector (IntMap.IntMap Rational)
+nonzeroRows b = Vector.fromList (map nonzero b.rows)
 
 -- ------------------------------------------------------------ random matrices
 

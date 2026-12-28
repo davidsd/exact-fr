@@ -118,11 +118,13 @@ scaleToOne m
       [ (if i == j then 1 else 2) * (fromRational value :: Double) ^ (2 :: Int)
       | block <- IntMap.elems m, ((i, j), value) <- Map.toList block ]
 
--- | A form in the components of d, as one in the coefficients alpha_j of the scaled basis.
+-- | A form in the components of d, as one in the coefficients alpha_j of the scaled basis. For many
+-- forms, apply it to the space and the program once, as 'substitute' to the rows.
 scaledForm :: DirectionSpace -> ExposingProgram -> LinearForm -> LinearForm
-scaledForm space program form =
-  IntMap.mapWithKey (\j value -> value * (program.scales Vector.! j))
-    (substitute space.basisRows form)
+scaledForm space program = IntMap.mapWithKey scaled . onSpace
+  where
+    onSpace = substitute space.basisRows
+    scaled j value = value * (program.scales Vector.! j)
 
 -- | The program as SDPA's text, with this many decimal digits.
 exposingProgramText :: Int -> ExposingProgram -> LazyByteString.ByteString

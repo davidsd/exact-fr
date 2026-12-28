@@ -33,6 +33,7 @@ module ExactFR.DirectionMatrix
   , primes
   , residue
   , residueEntries
+  , isNonzeroAfterSubstitution
   ) where
 
 import Control.Monad.ST (ST, runST)
@@ -43,7 +44,7 @@ import Data.IntSet qualified as IntSet
 import Data.Map.Strict (Map)
 import Data.Map.Strict qualified as Map
 import Data.Maybe (isJust)
-import Data.Ratio (denominator, numerator)
+import Data.Ratio (denominator, numerator, (%))
 import Data.Vector (Vector)
 import Data.Vector qualified as Vector
 import Data.Vector.Storable qualified as Storable
@@ -85,6 +86,25 @@ residueEntries prime rows =
   [ (row, column, r)
   | (row, values) <- zip [0 ..] rows, (column, q) <- IntMap.toList values
   , Just r <- [residue prime q], r /= 0 ]
+
+-- | For x = B y, from the rows of B: whether a form in x is nonzero at y = (1, g, g^2, ...) modulo
+-- the prime, for an arbitrary number g. Then it is not zero as a form in y. 'False' proves nothing:
+-- this y can be a zero of the form, or the prime can divide a denominator. Both have a probability
+-- of about 1/prime. For many forms, apply the function to the rows once.
+isNonzeroAfterSubstitution :: Word64 -> Vector (IntMap Rational) -> LinearForm -> Bool
+isNonzeroAfterSubstitution prime rowsOfB = case traverse (`valueAt` y) rowsOfB of
+  Nothing -> const False
+  Just x  -> \form -> maybe False (/= 0) (form `valueAt` x)
+  where
+    y = Vector.iterateN numColumns (multiplyModulo prime 3141592653589793238) 1
+    numColumns = maximum $
+      0 : [ j + 1 | Just (j, _) <- map IntMap.lookupMax (Vector.toList rowsOfB) ]
+    valueAt form point = foldl' (addModulo prime) 0 <$> traverse
+      (\(c, q) -> multiplyModulo prime (point Vector.! c) <$> residue prime q) (IntMap.toList form)
+
+-- | a + b modulo the prime, for a and b below it. The primes are less than 2^62.
+addModulo :: Word64 -> Word64 -> Word64 -> Word64
+addModulo prime a b = if a + b >= prime then a + b - prime else a + b
 
 -- | a b modulo the prime, for a and b below it.
 multiplyModulo :: Word64 -> Word64 -> Word64 -> Word64
@@ -286,9 +306,27 @@ entryAt matrix b row column =
   Map.findWithDefault IntMap.empty (min row column, max row column) (matrix.entries Vector.! b)
 
 -- | The linear form in y, for x = B y: from the rows of B and the form in x.
+--
+-- The numbers in the basis of a null space can have hundreds of digits, and in one column mostly
+-- the same denominator. So the sums are over integers, for one denominator per column, and each
+-- number of the result is brought to lowest terms once. Applied to the rows alone, the function
+-- finds the denominators once for all forms.
 substitute :: Vector (IntMap Rational) -> LinearForm -> LinearForm
-substitute rowsOfB form = IntMap.filter (/= 0) $ IntMap.unionsWith (+)
-  [ IntMap.map (* coefficient) (rowsOfB Vector.! c) | (c, coefficient) <- IntMap.toList form ]
+substitute rowsOfB = \form ->
+  let formDenominator = foldl' lcm 1 (IntMap.map denominator form)
+      sums = IntMap.unionsWith (+)
+        [ IntMap.map (* numeratorOver formDenominator coefficient) (integerRows Vector.! c)
+        | (c, coefficient) <- IntMap.toList form ]
+  in IntMap.mapWithKey (\j n -> n % (formDenominator * denominators IntMap.! j))
+       (IntMap.filter (/= 0) sums)
+  where
+    denominators = IntMap.unionsWith lcm (map (IntMap.map denominator) (Vector.toList rowsOfB))
+    integerRows =
+      Vector.map (IntMap.mapWithKey (\j -> numeratorOver (denominators IntMap.! j))) rowsOfB
+
+-- | The numerator of a number for this denominator, a multiple of its own.
+numeratorOver :: Integer -> Rational -> Integer
+numeratorOver common x = numerator x * (common `quot` denominator x)
 
 -- ------------------------------------------------------------ common null vectors
 
