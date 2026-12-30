@@ -5,6 +5,8 @@ dual without a positive definite solution, and interior-point solvers have troub
 reduction replaces such a program by a smaller one without this defect. Here every step is proved in
 exact arithmetic.
 
+Note/Disclaimer: This library was entirely vibe-coded using Claude Opus 5.5, Fable 5.2, and GPT-6.3 Astra.
+
 | Folder | What |
 |---|---|
 | [`exact-fr`](exact-fr) | the Haskell library and the program that reduce a problem and write a certificate. Start with its README |
